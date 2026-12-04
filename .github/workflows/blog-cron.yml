@@ -35,6 +35,15 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Melden bij de werkomgeving (start)
+        continue-on-error: true
+        env:
+          SLEUTEL: ${{ secrets.ROUTINE_SLEUTEL_GITHUB }}
+        run: |
+          curl -s -m 15 -X POST https://app.deprocesdesigners.nl/api/routine \
+            -H "Authorization: Bearer $SLEUTEL" -H "Content-Type: application/json" \
+            -d '{"routine":"dpd-blog","status":"loopt"}' || true
+
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
 
@@ -56,6 +65,7 @@ jobs:
         run: node scripts/generate-post.mjs
 
       - name: Commit and push new post
+        id: commit
         run: |
           git config user.name "De Proces Designers Blog Bot"
           git config user.email "blog-bot@deprocesdesigners.nl"
@@ -64,8 +74,29 @@ jobs:
           if [[ -n "$(git status --porcelain content/blog/)" ]]; then
             git add content/blog/
             git commit -m "chore(blog): auto-generated post $(date +%Y-%m-%d)"
+            SLUG=$(git diff --name-only --diff-filter=A HEAD~1 HEAD -- content/blog/ | head -1 | xargs -I{} basename {} .md)
             git push
             echo "✓ Nieuwe blog post gepusht"
+            echo "zin=Nieuw artikel gepubliceerd: $SLUG" >> "$GITHUB_OUTPUT"
+            echo "link=https://www.deprocesdesigners.nl/blog/$SLUG" >> "$GITHUB_OUTPUT"
+            echo "status=gelukt" >> "$GITHUB_OUTPUT"
           else
             echo "⚠ Geen nieuwe post om te committen"
+            echo "zin=Gedraaid, maar er kwam geen nieuw artikel uit" >> "$GITHUB_OUTPUT"
+            echo "status=aandacht" >> "$GITHUB_OUTPUT"
           fi
+
+      - name: Melden bij de werkomgeving (einde)
+        if: always()
+        continue-on-error: true
+        env:
+          SLEUTEL: ${{ secrets.ROUTINE_SLEUTEL_GITHUB }}
+          JOB_STATUS: ${{ job.status }}
+          STATUS: ${{ steps.commit.outputs.status }}
+          ZIN: ${{ steps.commit.outputs.zin }}
+          LINK: ${{ steps.commit.outputs.link }}
+        run: |
+          if [ "$JOB_STATUS" != "success" ]; then STATUS=mislukt; ZIN="De workflow faalde, zie GitHub Actions"; LINK="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"; fi
+          BODY=$(jq -n --arg s "${STATUS:-mislukt}" --arg z "$ZIN" --arg l "$LINK" '{routine:"dpd-blog",status:$s,zin:$z,links:([$l]|map(select(.!="")))}')
+          curl -s -m 15 -X POST https://app.deprocesdesigners.nl/api/routine \
+            -H "Authorization: Bearer $SLEUTEL" -H "Content-Type: application/json" -d "$BODY" || true
