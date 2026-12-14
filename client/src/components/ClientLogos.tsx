@@ -11,7 +11,7 @@ const clients = [
   { slug: "dak77",               name: "Dak77",                 src: "/client-logos/dak77.png" },
   { slug: "rechtpunt",           name: "RechtPunt",             src: "/client-logos/rechtpunt.svg" },
   { slug: "fixz24",              name: "Fixz24",                src: "/client-logos/fixz24.png" },
-  { slug: "leadhuis",            name: "Leadhuis",              src: "/client-logos/leadhuis.svg" },
+  { slug: "leadhuis",            name: "Leadhuis",              src: "/client-logos/leadhuis.png" },
   { slug: "link2leads",          name: "Link2Leads",            src: "/client-logos/link2leads.svg" },
   { slug: "wonera",              name: "Wonera",                src: "/client-logos/wonera.svg" },
   { slug: "sc-bouw",             name: "S&C Bouw",              src: "/client-logos/sc-bouw.png" },
