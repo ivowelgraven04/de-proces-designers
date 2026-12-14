@@ -16,7 +16,7 @@ const clients = [
   { slug: "wonera",              name: "Wonera",                src: "/client-logos/wonera.svg" },
   { slug: "sc-bouw",             name: "S&C Bouw",              src: "/client-logos/sc-bouw.png" },
   { slug: "geckoteq",            name: "GeckoTeq",              src: "/client-logos/geckoteq.png" },
-  { slug: "growon",              name: "GrowOn Agency",         src: "/client-logos/growon.svg" },
+  { slug: "growon",              name: "GrowOn Agency",         src: "/client-logos/growon.png" },
 ];
 
 export default function ClientLogos() {

@@ -1,3 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" width="220" height="56">
-  <text x="8" y="40" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#1A2A33" letter-spacing="-0.5">Link<tspan fill="#3B82F6">2</tspan>Leads</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 48" width="200" height="48">
+  <text font-family="'Arial', Helvetica, sans-serif" font-size="30" font-weight="800" y="36">
+    <tspan x="4" fill="#0F172A">Link</tspan><tspan fill="#3B82F6" font-style="italic">2</tspan><tspan fill="#0F172A">Leads</tspan>
+  </text>
 </svg>

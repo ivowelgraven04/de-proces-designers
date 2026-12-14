@@ -1,4 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 56" width="200" height="56">
-  <text x="8" y="40" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#17453B" letter-spacing="-1">wonera</text>
-  <rect x="8" y="45" width="88" height="3" rx="1.5" fill="#C97B10" opacity="0.7"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 38" width="200" height="76">
+  <!-- "w" -->
+  <text x="2" y="31" font-family="Archivo, 'Arial', sans-serif" font-size="26" font-weight="800" fill="#17453B" letter-spacing="-0.5" textLength="21" lengthAdjust="spacing">w</text>
+  <!-- "o" met huis-accent erboven -->
+  <g>
+    <text x="22" y="31" font-family="Archivo, 'Arial', sans-serif" font-size="26" font-weight="800" fill="#17453B" letter-spacing="-0.5" textLength="16" lengthAdjust="spacing">o</text>
+    <!-- amber dakje: viewBox 0 0 60 34, geplaatst boven center van "o" -->
+    <svg x="20" y="3" width="20" height="11" viewBox="0 0 60 34" preserveAspectRatio="none">
+      <polyline points="6,30 30,6 54,30" fill="none" stroke="#F0A63A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="44" y1="20" x2="44" y2="8" stroke="#F0A63A" stroke-width="7" stroke-linecap="round"/>
+    </svg>
+  </g>
+  <!-- "nera" -->
+  <text x="38" y="31" font-family="Archivo, 'Arial', sans-serif" font-size="26" font-weight="800" fill="#17453B" letter-spacing="-0.5" textLength="57" lengthAdjust="spacing">nera</text>
 </svg>
