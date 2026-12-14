@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Wonera-monogram: de o met het amber dakje op dennengroen (brandbook h4).
+       Strokes iets dikker dan het woordmerk voor leesbaarheid op favicon-formaat. -->
+  <rect width="64" height="64" rx="14" fill="#17453B"/>
+  <circle cx="32" cy="41" r="9.5" fill="none" stroke="#F7F5F0" stroke-width="7"/>
+  <polyline points="17,27 32,12 47,27" fill="none" stroke="#F0A63A" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="41" y1="20" x2="41" y2="11" stroke="#F0A63A" stroke-width="7" stroke-linecap="round"/>
+</svg>

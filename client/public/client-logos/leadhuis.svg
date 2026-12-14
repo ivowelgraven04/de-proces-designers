@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60" width="200" height="60">
+  <!-- House icon (simplified from their path) -->
+  <svg x="4" y="8" width="44" height="44" viewBox="0 0 512 512" fill="none">
+    <path d="M256 72L440 210V400C440 422 422 440 400 440H370C348 440 340 422 340 400V340H172V400C172 422 164 440 142 440H112C90 440 72 422 72 400V210L256 72Z" stroke="url(#lhgrad)" stroke-width="48" stroke-linecap="round" stroke-linejoin="round"/>
+    <defs>
+      <linearGradient id="lhgrad" x1="72" y1="72" x2="440" y2="440" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#4F46E5"/>
+        <stop offset="100%" stop-color="#06B6D4"/>
+      </linearGradient>
+    </defs>
+  </svg>
+  <text x="56" y="38" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#1A2A33">Lead<tspan fill="#4F46E5">huis</tspan></text>
+</svg>
